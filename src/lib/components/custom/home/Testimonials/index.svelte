@@ -36,8 +36,10 @@
       <Icon icon="icon-park-solid:appointment" />
     </div>
 
+    <p>Data storytelling help, portfolio reviews and career guidance.</p>
+
     <LinkButton
-      label="Book a session"
+      label="Book a 1:1 session"
       target=""
       url="https://topmate.io/prasanta_kumar_dutta"
       solid={true}

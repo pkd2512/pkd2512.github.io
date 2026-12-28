@@ -22,7 +22,7 @@ published: true
 
 <script>
   import Container from '$lib/components/ui/Container/index.svelte';
-  import LinkButton from '$lib/components/ui/LinkButton/index.svelte';
+  import EventInvite from '$lib/components/custom/community/EventInvite/index.svelte';
   import List from '$lib/components/custom/community/List/index.svelte';
   import ParallaxHero from '$lib/components/ui/ParallaxHero/index.svelte';
   import ReferralCard from '$lib/components/ui/ReferralCard/index.svelte';
@@ -54,7 +54,7 @@ I love to talk about design and data visualisation. Over the years, I have instr
 
 Based in London, I give talks, teach, and run workshops and masterclasses on data visualisation, information design and maps, both in person and online.
 
-<LinkButton solid="{true}" url="https://topmate.io/prasanta_kumar_dutta" label="Schedule a call" />
+<EventInvite />
 
 </div>
 </Container>
