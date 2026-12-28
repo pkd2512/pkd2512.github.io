@@ -38,7 +38,7 @@
         </p>
         <div class="cta">
           <LinkButton
-            label="Book a consultation"
+            label="Book a 1:1 session"
             target=""
             url="https://topmate.io/prasanta_kumar_dutta"
             solid={true}
