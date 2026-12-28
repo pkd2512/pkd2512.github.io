@@ -12,7 +12,10 @@
   let adjacent = $derived(
     getAdjacentProjects(
       data.meta,
-      data.contents.filter((d) => d.type === 'project')
+      // Newest first, like /projects, so "next" is the next project down that list
+      data.contents
+        .filter((d) => d.type === 'project')
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     )
   );
 </script>

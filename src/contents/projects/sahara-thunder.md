@@ -12,7 +12,7 @@ categories:
 
 image: sahara-thunder.webp
 type: project
-date: '2025-01-30'
+date: '2025-01-07'
 published: true
 
 links:
@@ -21,15 +21,30 @@ links:
     label: 🗒️ Read the story
 
 awards:
+  - type: The Gerald Loeb Awards
+    logo: awards/loeb.webp
+    url: https://www.anderson.ucla.edu/news-and-events/winners-2026-gerald-loeb-awards-announced-ucla-anderson-new-york-city-event
+    label: 🏆 Winner, International, 2026
+
   - type: The Sigma Awards
     logo: awards/sigma.webp
-    url: https://www.sigmaawards.org/
-    label: ⭐ Sahara Thunder
+    url: https://gijn.org/stories/2026-data-journalism-sigma-award-winners/
+    label: 🏆 Winner, 2026
 
-  - type: The Loeb Awards
-    logo: awards/loeb.webp
-    url: https://www.thelj.org/
-    label: 🏆 Sahara Thunder
+  - type: Society for News Design
+    logo: awards/snd.webp
+    url: https://snd.org/results/
+    label: 🥉Bronze—Investigative Infographics, 2026
+
+  - type: Society for News Design
+    logo: awards/snd.webp
+    url: https://snd.org/results/
+    label: 🏅Award of Excellence—Investigative Story Page Design, 2026
+
+  - type: Society for News Design
+    logo: awards/snd.webp
+    url: https://snd.org/results/
+    label: 🏅Award of Excellence—Use of Animation, 2026
 
 intro:
   hed: Investigating Sahara Thunder
@@ -83,6 +98,17 @@ The brief was a hard one for a graphic. The story had dozens of ships, hundreds 
 Before any design, we sketched the sequence as sticky notes and listed every visual we might need.
 
 </div>
+</Container>
+
+<Container width="lg">
+
+<Video
+  url="media/projects/sahara-thunder/remy-demo.mp4"
+  poster="media/projects/sahara-thunder/remy-demo-poster.webp"
+  alt="A screen recording of the Remy section of the story scrolling on the web page."
+  caption="The Remy section, as it plays on the page"
+/>
+
 </Container>
 
 <Container width="md">
@@ -777,21 +803,10 @@ The page animations were built in After Effects and exported for the web as <Lin
 <Container width="lg">
 
 <Video
-  url="media/projects/sahara-thunder/ae.mp4"
-  poster="media/projects/sahara-thunder/ae-poster.webp"
-  alt="A screen recording of an animation inside After Effects."
-  caption="Animating a journey in After Effects"
-/>
-
-</Container>
-
-<Container width="lg">
-
-<Video
-  url="media/projects/sahara-thunder/remy-demo.mp4"
-  poster="media/projects/sahara-thunder/remy-demo-poster.webp"
-  alt="A screen recording of the Remy section of the story scrolling on the web page."
-  caption="The Remy section, as it plays on the page"
+  url="media/projects/sahara-thunder/intro-demo.mp4"
+  poster="media/projects/sahara-thunder/intro-demo-poster.webp"
+  alt="A screen recording of the animated intro of the story, with a highlighted certificate of origin for the Remy."
+  caption="The animated intro, as it plays on the page"
 />
 
 </Container>
