@@ -1,24 +1,30 @@
-# prasantakrdutta.com
+# Prasanta Kumar Dutta
 
-The portfolio website of Prasanta Kumar Dutta, information experience designer
-and data journalist. See it live at <https://prasantakrdutta.com>.
+[![My logo, PKD, in white on violet](static/media/share-images/share.webp)](https://prasantakrdutta.com)
 
-Built with [SvelteKit](https://svelte.dev/docs/kit) as a static site.
+This is my personal and portfolio website: **[prasantakrdutta.com](https://prasantakrdutta.com)**
 
-## Run it
+I am an information experience designer from India, working at the intersection
+of design, code and journalism at Reuters.
 
-You need [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io).
+## On the site
 
-```sh
-pnpm install
-pnpm dev
-```
+- **[Work](https://prasantakrdutta.com/projects/):** projects in data
+  visualisation, information design and visual journalism
+- **[Community](https://prasantakrdutta.com/community/):** talks, workshops,
+  teaching, interviews and resources
+- **[About](https://prasantakrdutta.com/about/):** my journey from engineering
+  to design, and the art I make outside the newsroom
+- **[Colophon](https://prasantakrdutta.com/colophone/):** how the site was
+  designed and built
 
-## How it is arranged
+**[Get in touch](https://topmate.io/prasanta_kumar_dutta)**
 
-- `src/contents/`: the text of each page, in Markdown
-- `src/contents/data/`: the lists of talks, awards and mentions, in CSV
-- `src/lib/`: components and styles
-- `static/media/`: pictures and videos
-- `AGENTS.md`: the design system, with a visual version in
-  `design/design-system.html`
+## Elsewhere
+
+[LinkedIn](https://www.linkedin.com/in/pkddapacific/) ·
+[Instagram](https://www.instagram.com/pkd_da_pacific/) ·
+[Twitter](https://twitter.com/Da_Pacific) ·
+[Mastodon](https://vis.social/@pkddapacific) ·
+[Behance](https://www.behance.net/pkddapacific) ·
+[Medium](https://medium.com/@Da_Pacific)
