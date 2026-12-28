@@ -52,6 +52,8 @@ published: true
 
 I love to talk about design and data visualisation. Over the years, I have instructed students and professionals on data representation, geographic visualisation and visual storytelling.
 
+Based in London, I give talks, teach, and run workshops and masterclasses on data visualisation, information design and maps, both in person and online.
+
 <LinkButton solid="{true}" url="https://topmate.io/prasanta_kumar_dutta" label="Schedule a call" />
 
 </div>

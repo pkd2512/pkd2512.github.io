@@ -1,7 +1,7 @@
 ---
 title: Portfolio | Prasanta Kumar Dutta
 
-description: Award-winning portfolio of data visualization, information design, and visual journalism projects by Prasanta Kumar Dutta, an Information Experience Designer at Reuters.
+description: Portfolio of Prasanta Kumar Dutta, Information Experience Designer at Reuters. Data visualisation, information design and visual journalism projects.
 
 image: share.webp
 

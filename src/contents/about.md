@@ -25,6 +25,7 @@ published: true
   import LinkButton from '$lib/components/ui/LinkButton/index.svelte';
   import BioCard from '$lib/components/custom/about/BioCard/index.svelte';
   import ReferralCard from '$lib/components/ui/ReferralCard/index.svelte';
+  import awards from '$contents/data/awards.csv';
 
 </script>
 
@@ -49,7 +50,15 @@ At <LinkButton  label='Reuters' url='https://www.reuters.com/authors/prasanta-ku
 I combine my knowledge of designing interfaces with my love for coding (HTML/CSS/JS). I have extensively used D3 to develop interactive dataviz along with other libraries for canvas-based graphics. For data analysis, I mainly rely on Excel, Observable Notebooks and a pinch of Python when required. I also
 enjoy working with spatial datasets and a big part of my work needs me to make maps from raw datasets using tools like QGIS. For design, I mainly use Adobe Illustrator and Figma, along with other photo and video tools in the suite.
 
-My work has been recognised with <LinkButton  label='numerous awards' url='https://www.linkedin.com/in/pkddapacific/details/honors/' /> including the Webby, Society for News Design and Reuters Journalists of the Year Awards.
+Based in London, I give talks, teach, and run workshops and masterclasses on data visualisation, information design and maps, both in person and online.
+
+My work has been recognised with <LinkButton  label='numerous awards' url='https://www.linkedin.com/in/pkddapacific/details/honors/' /> including:
+
+<ul>
+{#each awards as award}
+<li>{award.alt}</li>
+{/each}
+</ul>
 
 <ReferralCard url="https://datajournalism.com/read/blog/best-data-journalism-projects-2021#vaccination-tracker-reuters" image="https://s3.eu-central-1.amazonaws.com/datajournalismcom/long-reads/best-data-journalism-projects-2021/roundup2021-2.jpg" title="Data journalism roundup 2021" description="Featuring the Reuters COVID-19 vaccination tracker"
 />
@@ -65,7 +74,7 @@ My work has been recognised with <LinkButton  label='numerous awards' url='https
 </div>
 <div class="dek col-span-md-7">
 
-I began my journey as most Indians do -- by pursuing an undergrad in engineering. I graduated from <LinkButton  label='National Institute of Technology Durgapur, India' url='https://nitdgp.ac.in/' /> with a Bachelor of Technology in Electronics & Communication Engineering in 2015. During that time, I developed an interest in <LinkButton  label='robotics' url='https://www.slideshare.net/secret/FYLgD09ElKVZ7F' />, <LinkButton  label='movie-making' url='https://www.youtube.com/watch?v=KEBk9fZOdEY' /> and of course <LinkButton  label='graphic design' url='https://www.behance.net/gallery/22482999/MOTOR-Zundung-5' />. A year later, I decided to seek a formal education in design which led me to pursue a Master's in Information Design from <LinkButton  label='National Institute of Design Bangalore, India' url='https://www.nid.edu/academics/programmes/master-of-design-mdes/information-design-mdes' />.
+I began my journey as most Indians do -- by pursuing an undergrad in engineering. I graduated from <LinkButton  label='National Institute of Technology Durgapur, India' url='https://nitdgp.ac.in/' /> with a Bachelor of Technology in Electronics & Communication Engineering in 2015. During that time, I developed an interest in <LinkButton  label='robotics' url='https://www.slideshare.net/secret/FYLgD09ElKVZ7F' />, <LinkButton  label='movie-making' url='https://www.youtube.com/watch?v=KEBk9fZOdEY' /> and of course <LinkButton  label='graphic design' url='https://www.behance.net/gallery/22482999/MOTOR-Zundung-5' />. A year later, I decided to seek a formal education in design which led me to pursue a Master's in Information Design from <LinkButton  label='National Institute of Design Bangalore, India' url='https://nid.edu/academics/programmes/master-of-design-mdes/information-design-mdes.html' />.
 
 In the meanwhile, I briefly worked as --
 

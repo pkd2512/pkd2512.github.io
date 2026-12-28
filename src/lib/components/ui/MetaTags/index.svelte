@@ -1,6 +1,8 @@
 <script>
   import { page } from '$app/state';
   import { mediaVersion } from '$utils/media';
+  // @ts-ignore
+  import awards from '$contents/data/awards.csv';
 
   /** @param {string} file */
   const shareImage = (file) => {
@@ -46,6 +48,7 @@
       .filter((d) => d.type === 'project')
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
   );
+  let isAbout = $derived(pageUrl.pathname.replace(/\/$/, '') === '/about');
   let isHome = $derived(
     pageUrl.pathname === '/' || pageUrl.pathname === '/index.html'
   );
@@ -113,7 +116,11 @@
     // WebPage schema (every page)
     s.push({
       '@context': 'https://schema.org',
-      '@type': isProjectsIndex ? 'CollectionPage' : 'WebPage',
+      '@type': isProjectsIndex
+        ? 'CollectionPage'
+        : isAbout
+          ? 'ProfilePage'
+          : 'WebPage',
       '@id': canonicalUrl + '#webpage',
       url: canonicalUrl,
       name: title,
@@ -131,6 +138,7 @@
       ...(isProject
         ? { mainEntity: { '@id': canonicalUrl + '#article' } }
         : {}),
+      ...(isAbout ? { mainEntity: { '@id': baseUrl + '/#person' } } : {}),
       ...(isProjectsIndex
         ? {
             mainEntity: {
@@ -192,8 +200,12 @@
       worksFor: {
         '@type': 'Organization',
         name: 'Reuters',
-        url: 'https://www.reuters.com/authors/prasanta-kumar-dutta/',
-        sameAs: ['https://www.reuters.com/'],
+        url: 'https://www.reuters.com/',
+      },
+      homeLocation: {
+        '@type': 'City',
+        name: 'London',
+        containedInPlace: { '@type': 'Country', name: 'United Kingdom' },
       },
       alumniOf: [
         {
@@ -217,11 +229,7 @@
         'Front-end Web Development',
         'Photography',
       ],
-      award: [
-        'Webby Awards',
-        'Society for News Design (SND) Awards',
-        'Reuters Journalist of the Year',
-      ],
+      award: awards.map((/** @type {{ alt: string }} */ item) => item.alt),
       sameAs: [
         'https://www.reuters.com/authors/prasanta-kumar-dutta/',
         'https://adplist.org/mentors/prasanta-kr-dutta',

@@ -20,7 +20,7 @@
 />
 
 <header class="sr-only-heading">
-  <h1>{meta.title}</h1>
+  <h1>{meta.title.split(' | ')[0]}</h1>
   <p>{meta.description}</p>
 </header>
 
