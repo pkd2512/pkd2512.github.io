@@ -219,18 +219,24 @@
     display: flex;
     flex-wrap: wrap;
     // gap, not margin-right: a margin leaves wrapped rows touching.
-    gap: var(--space-3xs);
+    gap: calc(0 * var(--space-3xs));
     // margin-top: var(--space-xs);
     // background-color: var(--white);
 
     .tag {
       border-radius: 0.25rem;
-      padding: calc(0.5 * var(--space-3xs)) var(--space-3xs);
+      padding: 0;
       font-size: var(--font-size--2);
-      text-transform: uppercase;
+      // text-transform: uppercase;
       color: var(--purple);
-      background-color: var(--white);
+      // background-color: var(--white-soft);
       letter-spacing: var(--letter-spaced);
+
+      // Middot between tags; trailing, so a wrapped row never starts with one.
+      &:not(:last-child)::after {
+        content: '·';
+        margin-inline: calc(0.75 * var(--space-3xs));
+      }
     }
   }
 </style>
