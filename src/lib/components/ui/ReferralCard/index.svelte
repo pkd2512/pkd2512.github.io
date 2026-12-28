@@ -114,6 +114,9 @@
     background-color: var(--purple);
     background-blend-mode: screen;
     filter: saturate(0.75);
+    // Its own layer: iPhones drew only the part of a filtered image that was in
+    // view, and left the rest blank when the card was swiped in.
+    will-change: transform;
   }
 
   .icon {

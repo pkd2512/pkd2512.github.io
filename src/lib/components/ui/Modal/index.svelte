@@ -48,7 +48,12 @@
     {@render children?.()}
 
     <!-- svelte-ignore a11y_autofocus -->
-    <button class="close" autofocus onclick={() => dialog?.close()}>
+    <button
+      class="close"
+      aria-label="Close"
+      autofocus
+      onclick={() => dialog?.close()}
+    >
       <Icon
         icon="iconamoon:close-duotone"
         width="36"

@@ -1,0 +1,27 @@
+name: Forward old address
+
+# Publishes the forwarding pages for pkd2512.github.io. The website itself is on
+# Vercel. Manual trigger only, run from the Actions tab. Needs Settings > Pages >
+# Source set to "GitHub Actions".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/generate-forwarding-pages.js
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: forwarding
+      - id: publish
+        uses: actions/deploy-pages@v5

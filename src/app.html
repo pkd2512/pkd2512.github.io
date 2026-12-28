@@ -8,11 +8,14 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
     <meta http-equiv="cleartype" content="on" />
 
-    <!-- Font imports -->
+    <!-- Font imports. As print styles they don't hold up the first paint; they
+         switch to every medium once loaded. -->
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link
       href="https://api.fontshare.com/v2/css?f[]=hind@1,2&f[]=erode@1,2&f[]=montserrat@1,2&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +23,19 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
     />
+    <noscript>
+      <link
+        href="https://api.fontshare.com/v2/css?f[]=hind@1,2&f[]=erode@1,2&f[]=montserrat@1,2&display=swap"
+        rel="stylesheet"
+      />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     %sveltekit.head%
   </head>

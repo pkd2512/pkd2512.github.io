@@ -1,5 +1,5 @@
 <script>
-  import { getContext } from 'svelte';
+  import { getContext, onMount } from 'svelte';
   import { browser } from '$app/environment';
   import Container from '$lib/components/ui/Container/index.svelte';
   import ReferralCard from '$lib/components/ui/ReferralCard/index.svelte';
@@ -12,15 +12,23 @@
   let paused = $state(false);
   let visible = $state(false);
   const MEDIA_BREAKPOINT = '768px';
-  let isMobile = $state(
-    browser && window.matchMedia(`(width < ${MEDIA_BREAKPOINT})`).matches
-  );
-  let articlesToShow = $derived(articles.slice(0, 3));
+  // False until the page is running, to match the prerendered cards. Starting
+  // with the phone's shorter list put the wrong title next to each image.
+  let isMobile = $state(false);
   let loopArticles = $derived(
-    articlesToShow.length
-      ? [articlesToShow.at(-1), ...articlesToShow, ...articlesToShow]
-      : []
+    articles.length ? [articles.at(-1), ...articles, ...articles] : []
   );
+
+  // Posts published since the last build.
+  onMount(async () => {
+    try {
+      const latest = await getBlogFeed();
+      if (latest.length && latest[0].link !== articles[0]?.link)
+        articles = latest;
+    } catch {
+      // feed unavailable: keep the posts from the build
+    }
+  });
 
   // Thumbnails wait until the section is close. ReferralCard's own lazy mode
   // can't be used here: it would skip cards clipped by the horizontal scroller.
@@ -73,9 +81,10 @@
     const step = cardWidth + gap;
     let interval = setInterval(() => {
       if (paused || !visible) return;
-      let maxScroll = el.scrollWidth / 2;
-      if (el.scrollLeft >= maxScroll) {
-        el.scrollTo({ left: el.scrollLeft - maxScroll, behavior: 'instant' });
+      // One full set of posts back lands on the same card, so it can't be seen.
+      const loop = step * articles.length;
+      if (el.scrollLeft >= loop) {
+        el.scrollTo({ left: el.scrollLeft - loop, behavior: 'instant' });
       }
       el.scrollBy({ left: step, behavior: 'smooth' });
     }, 3000);
@@ -104,25 +113,14 @@
       onmouseenter={() => (paused = true)}
       onmouseleave={() => (paused = false)}
     >
-      {#each isMobile ? articlesToShow : loopArticles as article}
-        {@const start = article.description.indexOf('<h4>') + 4}
-        {@const end = article.description.indexOf('</h4>')}
-        {@const thumbnail = article.description
-          .toString()
-          .match(/<img[^>]+src="([^">]+)"/)[1]}
+      {#each isMobile ? articles : loopArticles as article}
         <div class="card">
           <ReferralCard
             lazy={false}
             url={article.link}
-            image={near
-              ? thumbnail ||
-                'https://cdn-images-1.medium.com/max/357/1*O7E1vMVWGStXv8TLKqR3Gw@2x.png'
-              : ''}
+            image={near ? article.image : ''}
             title={article.title}
-            description={article.description.slice(
-              start,
-              end - start < 120 ? end : start + 120
-            )}
+            description={article.description}
           />
         </div>
       {/each}

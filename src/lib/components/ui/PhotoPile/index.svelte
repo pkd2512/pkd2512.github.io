@@ -52,36 +52,20 @@
   let showNudge = $state(true);
 
   // ─── Lazy images ───────────────────────────────────────────────────────────
-  // The cards are CSS backgrounds, so loading="lazy" can't help. Only the top
-  // three are visible in the stack: those load as the pile nears the screen,
-  // the rest on the first swipe, tap or key press.
+  // Only the top three cards show in the stack. Those are lazy images; the rest
+  // stay hidden, so the browser doesn't fetch them, until the first swipe, tap
+  // or key press. Every image is in the HTML, so search engines can find it.
 
-  function loadCard(card) {
-    const img = card?.querySelector('.img');
-    if (img?.dataset.bg && !img.style.backgroundImage)
-      img.style.backgroundImage = `url("${img.dataset.bg}")`;
-  }
+  let showAll = $state(false);
 
-  function loadAll() {
-    cards.forEach(loadCard);
-  }
+  const isWaiting = (i) => !showAll && i < items.length - 3;
 
   // ─── Mount: wire animation + gestures ─────────────────────────────────────
 
   onMount(() => {
     if (!wrapper) return;
 
-    const nearby = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        cards.slice(-3).forEach(loadCard);
-        nearby.disconnect();
-      },
-      { rootMargin: '600px 0px' }
-    );
-    nearby.observe(wrapper);
-
-    if (cards.length < 2) return () => nearby.disconnect();
+    if (cards.length < 2) return;
 
     const n = cards.length;
     let currentIndex = n - 1;
@@ -113,7 +97,7 @@
       }
       isAnimating = true;
       pendingAction = null;
-      loadAll();
+      showAll = true;
 
       const fromIdx = currentIndex;
       const toIdx = (currentIndex - 1 + n) % n;
@@ -152,7 +136,7 @@
 
       onNudgeHide: () => {
         showNudge = false;
-        loadAll();
+        showAll = true;
       },
       onDragStart: () => {
         anim.liftCard(currentIndex);
@@ -183,10 +167,7 @@
       },
     });
 
-    return () => {
-      nearby.disconnect();
-      gestures.destroy();
-    };
+    return () => gestures.destroy();
   });
 </script>
 
@@ -204,10 +185,18 @@
       <figure
         class="card"
         bind:this={cards[i]}
-        role="img"
-        aria-label={item.alt || ''}
+        role={isWaiting(i) ? 'img' : undefined}
+        aria-label={isWaiting(i) ? item.alt : undefined}
       >
-        <div class="img" data-bg={resolveSrc(item.src)}>
+        <div class="img">
+          <img
+            src={resolveSrc(item.src)}
+            alt={item.alt || ''}
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+            hidden={isWaiting(i)}
+          />
           {#if foreground}
             {@render foreground(item)}
           {/if}
@@ -301,9 +290,8 @@
       aspect-ratio: var(--ratio-landscape);
       border-radius: 0.5rem;
       overflow: hidden;
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: cover;
+      position: relative;
+      isolation: isolate;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
       will-change: box-shadow;
 
@@ -319,6 +307,17 @@
         );
         pointer-events: none;
       }
+    }
+
+    // Below the shading and any foreground; the card handles the dragging.
+    img {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
     }
 
     figcaption {

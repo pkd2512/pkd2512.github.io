@@ -10,6 +10,7 @@ node_modules
 /.svelte-kit
 /package
 /docs
+/forwarding
 
 # Environment
 .env
