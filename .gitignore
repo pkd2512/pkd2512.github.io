@@ -23,6 +23,7 @@ yarn-error.log
 yarn-debug.log
 
 # Test artifacts
+lighthouse-report*.json
 coverage/
 playwright-report/
 test-results/
