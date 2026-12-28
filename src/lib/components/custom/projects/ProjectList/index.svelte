@@ -4,13 +4,13 @@
   import { resolve } from '$app/paths';
 
   /**
-   * @type {{ posts: any[] }}
+   * @type {{ posts: any[], masonry?: boolean }}
    */
-  let { posts } = $props();
+  let { posts, masonry = false } = $props();
 </script>
 
-<Container width="fluid">
-  <ul class="posts">
+<Container width={masonry ? 'xxl' : 'fluid'}>
+  <ul class="posts" class:masonry>
     {#each posts as post}
       <li class="post">
         <a href={resolve('/projects/[slug]', { slug: post.slug })}>
@@ -53,4 +53,10 @@
   a {
     text-decoration: none;
   }
+
+  // The wider "masonry" mode (used on the projects page) reuses this exact
+  // uniform grid -- both CSS Grid row-spans and CSS-columns balancing were
+  // tried and both produced gaps or oversized tiles with only a handful of
+  // projects. The plain, proven, always-fills-every-column layout below
+  // (same one the homepage uses) is what actually looks right.
 </style>

@@ -11,9 +11,9 @@ published: true
 ---
 
 <script>
-  import ProjectList from '$lib/components/custom/projects/ProjectList/index.svelte';
-  import ProjectCard from '$lib/components/custom/projects/ProjectCard/index.svelte';
-  import { asset, resolve } from '$app/paths';
+  import ZineGrid from '$lib/components/custom/projects/ZineGrid/index.svelte';
+  import ProjectsGrid from '$lib/components/custom/projects/ProjectsGrid/index.svelte';
+  import { asset } from '$app/paths';
   import ReferralCard from '$lib/components/ui/ReferralCard/index.svelte';
   import Container from '$lib/components/ui/Container/index.svelte';
   import { page } from '$app/state';
@@ -21,17 +21,19 @@ published: true
   let contents = page.data.contents
     .filter((d) => d.type === 'project')
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-  let featured = contents[0];
 </script>
 
-<a class="featured" href={resolve('/projects/[slug]', { slug: featured.slug })}>
-<ProjectCard info={featured} />
-</a>
+<svelte:head>
+  {#each contents.slice(0, 3) as post}
+    <link rel="preload" href={asset('/media/' + post.intro.img)} as="image" fetchpriority="high">
+  {/each}
+</svelte:head>
 
-<ProjectList posts={contents.slice(1, 5)} />
+<ProjectsGrid posts={contents} />
 
-<Container width="md" style="text-align: center;">
+<ZineGrid />
+
+<Container width="md" style="text-align: center; margin-block-start: var(--space-2xl);">
   <ReferralCard
     url="https://muckrack.com/pkddapacific"
     image={asset('/media/muckrack.webp')}
@@ -39,8 +41,6 @@ published: true
     description="Visual journalism and data graphics projects"
   />
 </Container>
-
-<ProjectList posts={contents.slice(5)} />
 
 <Container width="md" style="text-align: center;">
   <ReferralCard
@@ -50,24 +50,3 @@ published: true
     description="More design projects"
   />
 </Container>
-
-<style lang="scss">
-  .featured {
-    text-decoration: none;
-
-    :global(.card) {
-      width: 100%;
-      max-height: 90lvh;
-      @media (max-width: 600px) {
-        max-height: 80lvh;
-      }
-    }
-
-    :global(.card .container-sm) {
-      max-height: 90lvh;
-      @media (max-width: 600px) {
-        max-height: 80lvh;
-      }
-    }
-  }
-</style>
