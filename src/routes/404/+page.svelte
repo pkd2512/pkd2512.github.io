@@ -20,6 +20,20 @@
 </div>
 
 <style lang="scss">
+  // This page is shorter than a tall screen, so let <main> take up the spare
+  // height and keep the footer on the bottom edge. Scoped with :has() because
+  // the footer lives in the shared layout and other pages must not change.
+  :global(body:has(.not-found)) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  :global(body:has(.not-found) > div > main) {
+    flex: 1 0 auto;
+  }
+
   .not-found {
     padding-block: calc(2 * var(--space-3xl)) var(--space-3xl);
   }
