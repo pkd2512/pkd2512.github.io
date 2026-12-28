@@ -5,13 +5,25 @@
   import media from '$utils/media';
 
   let intro = $derived(page.data.meta.intro);
+  // Phones get a smaller file where the page provides one.
+  let small = $derived(intro.imgSmall || intro.img);
 </script>
 
+<!-- The preload keeps the hero ahead of the logo strip in the download queue.
+     Media queries match <picture> below, so only one file is fetched. -->
 <svelte:head>
+  <link
+    rel="preload"
+    href={media('/media/' + small)}
+    as="image"
+    media="(max-width: 600px)"
+    fetchpriority="high"
+  />
   <link
     rel="preload"
     href={media('/media/' + intro.img)}
     as="image"
+    media="not all and (max-width: 600px)"
     fetchpriority="high"
   />
 </svelte:head>
@@ -33,10 +45,10 @@
           />
         </div>
       </div>
-      <div
-        class="img"
-        style={'background-image:url(' + media('/media/' + intro.img) + ')'}
-      ></div>
+      <picture class="img">
+        <source media="(max-width: 600px)" srcset={media('/media/' + small)} />
+        <img src={media('/media/' + intro.img)} alt="" fetchpriority="high" />
+      </picture>
     </header>
   </Container>
 </section>
@@ -69,9 +81,7 @@
       max-height: 75svh;
       margin-bottom: -4.5rem;
       aspect-ratio: var(--ratio-square);
-      background-repeat: no-repeat;
-      background-size: contain;
-      background-position: top right;
+      overflow: hidden;
       border-bottom-right-radius: 20%;
       pointer-events: none;
 
@@ -81,6 +91,28 @@
       right: 0;
       margin-bottom: 0;
       // }
+    }
+
+    .img img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: top right;
+    }
+
+    // Phones: span the hero from its top edge and shrink to fit, so the head
+    // is never cropped. Tall screens still sit the picture on the bottom.
+    @media (max-width: 600px) {
+      .img {
+        top: 0;
+        max-height: none;
+        aspect-ratio: auto;
+      }
+
+      .img img {
+        object-position: bottom right;
+      }
     }
 
     .text {

@@ -6,11 +6,19 @@ import getContents from '$utils/getContents';
 // Testimonials/Splide, the community list's `marked`, and every page's CSS)
 // into the bundle every page ships. Here only the serialized metadata reaches
 // the browser.
+//
+// Don't make the glob eager: that merges the pages into shared server chunks,
+// SvelteKit can no longer match them to their client CSS, and every page is
+// prerendered without its component styles.
 export async function load() {
-  const paths = /** @type {Record<string, {metadata: Record<string, any>}>} */ (
-    import.meta.glob('/src/contents/**/*.md', {
-      eager: true,
-    })
+  const modules =
+    /** @type {Record<string, () => Promise<{metadata: Record<string, any>}>>} */ (
+      import.meta.glob('/src/contents/**/*.md')
+    );
+  const paths = Object.fromEntries(
+    await Promise.all(
+      Object.entries(modules).map(async ([path, load]) => [path, await load()])
+    )
   );
   const contents = await getContents(paths);
 

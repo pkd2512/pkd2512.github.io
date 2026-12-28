@@ -41,6 +41,8 @@
   <div
     role="button"
     class="hamburger"
+    aria-label="Menu"
+    aria-expanded={isOpen}
     onclick={() => {
       isOpen = !isOpen;
       sendEvent('navbar_toggle', { state: isOpen ? 'open' : 'closed' });

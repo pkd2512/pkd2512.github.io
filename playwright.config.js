@@ -1,7 +1,10 @@
 /** @type {import('@playwright/test').PlaywrightTestConfig} */
 const config = {
+  // Uses the installed Chrome, so there is no browser to download.
+  use: { channel: 'chrome' },
   webServer: {
-    command: 'npm run build && npm run preview',
+    // Not `npm run build`: that also syncs src/contents/data from the sheet.
+    command: 'npx vite build && npx vite preview --port 4173 --strictPort',
     port: 4173,
   },
   testDir: 'tests',

@@ -22,6 +22,23 @@
       : []
   );
 
+  // Thumbnails wait until the section is close. ReferralCard's own lazy mode
+  // can't be used here: it would skip cards clipped by the horizontal scroller.
+  let near = $state(false);
+  $effect(() => {
+    if (!cardsEl) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        near = true;
+        io.disconnect();
+      },
+      { rootMargin: '600px 0px' }
+    );
+    io.observe(cardsEl);
+    return () => io.disconnect();
+  });
+
   $effect(() => {
     if (!browser) return;
     const mq = window.matchMedia(`(width < ${MEDIA_BREAKPOINT})`);
@@ -97,8 +114,10 @@
           <ReferralCard
             lazy={false}
             url={article.link}
-            image={thumbnail ||
-              'https://cdn-images-1.medium.com/max/357/1*O7E1vMVWGStXv8TLKqR3Gw@2x.png'}
+            image={near
+              ? thumbnail ||
+                'https://cdn-images-1.medium.com/max/357/1*O7E1vMVWGStXv8TLKqR3Gw@2x.png'
+              : ''}
             title={article.title}
             description={article.description.slice(
               start,
