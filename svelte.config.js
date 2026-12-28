@@ -51,6 +51,9 @@ const config = {
     paths: {
       base: process.argv.includes('dev') ? '' : process.env.BASE_PATH || '',
       assets: '',
+      // Root-absolute asset URLs: 404.html is served for any unknown path, at
+      // any depth, so './_app/...' would not resolve from it.
+      relative: false,
     },
     alias: {
       $pkg: path.resolve('package.json'),

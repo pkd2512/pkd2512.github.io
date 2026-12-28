@@ -239,7 +239,7 @@
         'https://500px.com/pkddapacific',
         'https://thenounproject.com/prasanta/',
         'https://www.behance.net/pkddapacific',
-        'http://pkddapacific.blogspot.in',
+        'https://github.com/pkd2512',
         'https://www.youtube.com/user/pkddapacific',
         'https://unacademy.com/user/pkd.dapacific',
         'https://www.zomato.com/daPacific',

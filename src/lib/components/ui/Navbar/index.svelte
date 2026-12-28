@@ -8,6 +8,13 @@
 
   let pageId = $derived(page.route.id);
 
+  // Pages live at trailing-slash addresses; link to those directly. /blog is a
+  // redirect, not a page.
+  const pageHref = (/** @type {string} */ url) =>
+    url.startsWith('/') && !url.endsWith('/') && !/^\/#?blog/.test(url)
+      ? url + '/'
+      : url;
+
   // Change blog and contact to external links for other pages
   let links = $derived(
     pageId !== '/'
@@ -21,7 +28,7 @@
             default:
               break;
           }
-          return { url: newUrl, name, ...rest };
+          return { url: newUrl, href: pageHref(newUrl), name, ...rest };
         })
       : // @ts-ignore
         navlinks.map(({ url, name, ...rest }) => {
@@ -33,7 +40,7 @@
             default:
               break;
           }
-          return { url: newUrl, name, ...rest };
+          return { url: newUrl, href: pageHref(newUrl), name, ...rest };
         })
   );
 </script>

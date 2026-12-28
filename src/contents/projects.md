@@ -25,7 +25,7 @@ published: true
   let featured = contents[0];
 </script>
 
-<a class="featured" href={resolve('/projects/[slug]', { slug: featured.slug })}>
+<a class="featured" href={resolve('/projects/[slug]', { slug: featured.slug }) + '/'}>
 <ProjectCard info={featured} />
 </a>
 

@@ -27,7 +27,7 @@
       /> -->
       <ReferralCard
         target=""
-        url={resolve('/projects/[slug]', { slug: adjacent.next.slug })}
+        url={resolve('/projects/[slug]', { slug: adjacent.next.slug }) + '/'}
         image={media('/media/share-images/' + adjacent.next.image)}
         title={adjacent.next.intro.hed}
         description={adjacent.next.description}

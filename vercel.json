@@ -48,6 +48,7 @@
     { "source": "/palampur-studies/(.*)", "destination": "https://palampur-studies.vercel.app/$1" },
     { "source": "/delhi-winter-pollution-gpdoc/(.*)", "destination": "https://delhi-winter-pollution-gpdoc.vercel.app/$1" },
     { "source": "/animamathica/(.*)", "destination": "https://anima-mathica.vercel.app/$1" },
-    { "source": "/(.*)", "destination": "https://pkd2512.github.io/$1" }
+    { "source": "/(print-maps|visdown-template|global-climate-dataviz|nas-dataviz|race-to-the-south-pole-dataviz|yochap\\.com|dfrost2017|Channapatna-photostory|onion|motor-zundung|codeschool-webdev|BhramOne|36daysoftype2018|A-week-of-Type|BitCoin-Bonanza)", "destination": "https://pkd2512.github.io/$1" },
+    { "source": "/(print-maps|visdown-template|global-climate-dataviz|nas-dataviz|race-to-the-south-pole-dataviz|yochap\\.com|dfrost2017|Channapatna-photostory|onion|motor-zundung|codeschool-webdev|BhramOne|36daysoftype2018|A-week-of-Type|BitCoin-Bonanza)/(.*)", "destination": "https://pkd2512.github.io/$1/$2" }
   ]
 }

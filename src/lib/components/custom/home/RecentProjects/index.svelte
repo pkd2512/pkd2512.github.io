@@ -51,7 +51,7 @@
       <Icon icon="icon-park-solid:more-app" />
     </div>
 
-    <LinkButton solid={true} url="projects/" label="Show more work" />
+    <LinkButton solid={true} url="/projects/" label="Show more work" />
   </div>
 </section>
 

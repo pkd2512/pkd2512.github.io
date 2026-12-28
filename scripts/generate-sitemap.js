@@ -13,6 +13,7 @@ const DOMAIN = 'https://prasantakrdutta.com';
 const EXCLUDE = [
   /\/blog\//,
   /\/pinterest-/,
+  /^\/404\.html$/,
   /\/resources\/mapping-in-datawrapper\//,
 ];
 

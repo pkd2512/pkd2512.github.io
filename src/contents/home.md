@@ -2,7 +2,7 @@
 # Metadata
 title: Prasanta Kumar Dutta | Information Experience Designer
 
-description: Award-winning Information Experience Designer, crafting visual stories with data and solving problems in an aesthetically pleasing way.
+description: Prasanta Kumar Dutta is an award-winning Information Experience Designer at Reuters, telling visual stories with data, maps and interactive graphics.
 
 keywords: Data Journalist, Graphics Journalist, Reuters Graphics Journalist, Data Visualisation Developer, Data Visualization Developer, Narrative Cartographer, User Interface Designer, User Experience Designer, Communication Designer, Data Storyteller, Information Designer, Graphic Designer, Art Director, User centered design, UX, UI, Data Artist, Web Designer, Web Developer, Front-end Web Developer, Photographer, Traveller, Creative writer, Electronics and Communication Engineer, National Institute of Design, National Institute of Technology Durgapur, Prasanta, PrasantaKrDutta, Prasanta Kumar Dutta, Prasanta KrDutta, pkddapacific, pkd.dapacific, pkd_da_pacific, daPacific.
 
@@ -45,7 +45,7 @@ published: true
 
 ## Information design, web development and data journalism
 
-<LinkButton label='More about my work' url='about/#a-storyteller-passionate-about-data-visualisation' />
+<LinkButton label='More about my work' url='/about/#a-storyteller-passionate-about-data-visualisation' />
 </div>
 <div class="dek col-span-md-7">
 
@@ -62,7 +62,7 @@ Several of my works over the years have been recognised with various awards incl
 
 ## Towards data and infographic literacy
 
-<LinkButton label='See all talks and workshops' url='community/' />
+<LinkButton label='See all talks and workshops' url='/community/' />
 </div>
 <div class="dek col-span-md-7">
 

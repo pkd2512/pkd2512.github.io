@@ -270,7 +270,7 @@ The app is aimed at helping users consume informative content via mobile data in
 
 <Container width="lg">
 
-<OverflowImage breakpoint=480 maxWidth='180%' shadow="{true}" url='media/projects/dodata/user.webp' alt="Handwritten notes about the use cases - children education, vocational training, special kids, organisations for its members, the Japanese government." caption="Based on the concept document I translated the use cases to UI requirements" />
+<OverflowImage breakpoint=480 maxWidth='180%' shadow="{true}" url='media/projects/dodata/user.webp' alt="Handwritten notes about the use cases - children's education, vocational training, special kids, organisations for its members, the Japanese government." caption="Based on the concept document I translated the use cases to UI requirements" />
 
 </Container>
 
@@ -365,7 +365,7 @@ I wanted colours that could express growth, prosperity and happiness along with 
 <Container grid style="margin-block-start:var(--space-xl)">
 <div class="col-start-md-6 col-span-md-7">
 
-I finally settled with two hues of green — one with yellow and one with blue, using which I developed the colour palette for the app.
+I finally settled on two hues of green — one with yellow and one with blue, using which I developed the colour palette for the app.
 
 <div class=palette>
 <div class=strip>
@@ -420,7 +420,7 @@ Now that the logo symbol was finalized, I had to work on finding a suitable type
 <Container grid style="margin-block-start:var(--space-xl)">
 <div class="col-start-md-6 col-span-md-7">
 
-I settled with Bree-Serif for the logotype because of its cheerful and friendly appearance. For the app content, I chose Noto Sans because it can support a multilingual app with its wide coverage of over 30 scripts.
+I settled on Bree Serif for the logotype because of its cheerful and friendly appearance. For the app content, I chose Noto Sans because it can support a multilingual app with its wide coverage of over 30 scripts.
 
 </div>
 </Container>
@@ -445,7 +445,7 @@ I settled with Bree-Serif for the logotype because of its cheerful and friendly 
 </div>
 <div class="dek col-span-md-7">
 
-The backend of the service was already under development when I began the project. So, the basic app flow had already been decided by the project manager which had been conveyed to me via rough sketches. After I had analysed the wireframes, I suggested a few modifications, which were then incorporated into the final UI. I used Sketch to make the screens and created a prototype using Invision App which helped in the smooth hand-off of UI specs and assets.
+The backend of the service was already under development when I began the project. So, the basic app flow had already been decided by the project manager which had been conveyed to me via rough sketches. After I had analysed the wireframes, I suggested a few modifications, which were then incorporated into the final UI. I used Sketch to make the screens and created a prototype using InVision which helped in the smooth hand-off of UI specs and assets.
 
 </div>
 </Container>
@@ -544,7 +544,7 @@ User dashboard with content group cards
 
 The card-grid layout is preferred here as it gives an overview of content categories, without the user having to scroll much. This has an advantage over accordion lists when the number of items is large.
 
-The banner acts as placeholder for advertisements and promotional content from the Government or other sources. It can help instil preferred values (like Nationalism, Cleanliness) in the consumer.
+The banner acts as a placeholder for advertisements and promotional content from the Government or other sources. It can help instil preferred values (like Nationalism, Cleanliness) in the consumer.
 
 </div>
 </Container>
@@ -593,7 +593,7 @@ Even though many of them are standard icons, I recreated them in Adobe Illustrat
 <div class="col-start-md-6 col-span-md-7">
 
 …and then the developers developed.
-An early version of the <LinkButton label='App'  url='https://apkpure.com/nl/do-data-dodata-platform-for-donation-of-data/com.dodata.org' /> is available on android devices.
+An early version of the <LinkButton label='App'  url='https://apkpure.com/nl/do-data-dodata-platform-for-donation-of-data/com.dodata.org' /> is available on Android devices.
 
 </div>
 </Container>
