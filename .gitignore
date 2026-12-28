@@ -18,6 +18,8 @@ node_modules
 .envrc
 
 # Logs
+/script-logs
+*.csv.bak
 /logs
 yarn-error.log
 yarn-debug.log
