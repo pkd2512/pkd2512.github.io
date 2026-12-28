@@ -13,8 +13,6 @@
 // (Share -> General access, in Google Sheets) for the export URLs to work
 // without auth.
 //
-// Sheet: https://docs.google.com/spreadsheets/d/1Tpi2NBoq7Oxo-LJpNOgonCEcRB3zVr4dpdnkOdOVR7o/edit
-//
 // NOTE: this runs in CI with bare `node` and no install step (see
 // .github/workflows/deploy.yml), so it must stay free of npm dependencies.
 // That is why the CSV reader below is hand-rolled rather than d3-dsv.
