@@ -16,6 +16,7 @@ intro:
   dek: An Information Experience Designer, crafting award-winning visual stories with data at Reuters and solving problems in an aesthetically pleasing&nbsp;way.
 
   img: hero.webp
+  imgSmall: hero-768.webp
 
 published: true
 ---
