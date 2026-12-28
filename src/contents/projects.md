@@ -22,25 +22,45 @@ published: true
     .filter((d) => d.type === 'project')
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  let featured = contents[0];
+  const galleryData = page.data.contents
+    .filter((d) => d.type === 'gallery')
+    .sort((a, b) => a.order - b.order)
+    .map((g) => ({
+      ...g,
+      href: resolve('/gallery/[gallery=gallery]', { gallery: g.slug }),
+    }));
+
+  const featured = galleryData.filter((g) => g.featured);
+  const galleries = galleryData.filter((g) => !g.featured);
 </script>
 
-<a class="featured" href={resolve('/projects/[slug]', { slug: featured.slug })}>
-<ProjectCard info={featured} />
-</a>
+<!--
+  Case studies: every published project, newest first.
+  Galleries are the pages in src/contents/galleries/, each at /gallery/[slug];
+  the card reads their front matter, and the featured one gets the large hero card. Swap its still for one with no
+  baked-in text.
+  Do not put // comments inside the script above: mdsvex crashes on them.
+-->
 
-<ProjectList posts={contents.slice(1)} />
+{#each featured as gallery}
+  <a class="featured" href={gallery.href}>
+    <ProjectCard info={gallery} />
+  </a>
+{/each}
 
-<Container width="md" style="text-align: center;">
+<ProjectList posts={galleries} />
+
+<h2 class="label">Case studies</h2>
+<ProjectList posts={contents} />
+
+<h2 class="label">Elsewhere</h2>
+<Container width="xl" style="display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-s);">
   <ReferralCard
     url="https://muckrack.com/pkddapacific"
     image={asset('/media/muckrack.webp')}
     title="Muckrack portfolio"
     description="Visual journalism and data graphics projects"
   />
-</Container>
-
-<Container width="md" style="text-align: center;">
   <ReferralCard
     url="https://www.behance.net/pkddapacific"
     image={asset('/media/behance.webp')}
@@ -50,6 +70,15 @@ published: true
 </Container>
 
 <style lang="scss">
+  @use 'lib/styles/mixins' as m;
+
+  // Slim section labels: tight to the grid so they read as pauses in one
+  // gallery, not breaks between separate sections.
+  .label {
+    @include m.sectionTitle;
+    margin-block: var(--space-xl) var(--space-s);
+  }
+
   .featured {
     text-decoration: none;
     display: block;

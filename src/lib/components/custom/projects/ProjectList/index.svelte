@@ -7,13 +7,15 @@
    * @type {{ posts: any[] }}
    */
   let { posts } = $props();
+
+  $inspect(posts);
 </script>
 
 <Container width="fluid">
   <ul class="posts">
     {#each posts as post}
       <li class="post">
-        <a href={resolve('/projects/[slug]', { slug: post.slug })}>
+        <a href={post.href ?? resolve('/projects/[slug]', { slug: post.slug })}>
           <ProjectCard info={post} lazy />
         </a>
       </li>

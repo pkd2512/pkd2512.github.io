@@ -7,10 +7,7 @@ import postcssGlobalData from '@csstools/postcss-global-data';
 
 export default defineConfig({
   // @ts-ignore
-  plugins: [
-    sveltekit(),
-    dsv(),
-  ],
+  plugins: [sveltekit(), dsv()],
   test: {
     include: ['src/**/*.{test,spec}.{js,ts}'],
   },
