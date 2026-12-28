@@ -203,6 +203,8 @@
     {#each items.reverse() as item, i}
       <figure
         class="card"
+        class:sized={item.aspect}
+        style:--card-aspect={item.aspect}
         bind:this={cards[i]}
         role="img"
         aria-label={item.alt || ''}
@@ -265,6 +267,14 @@
   }
   .golden .card .img {
     aspect-ratio: var(--ratio-golden);
+  }
+
+  // A card given its own `aspect` keeps that shape and, when the pile has a
+  // fixed height (--pile-h), shrinks to sit inside it, so a tall page and a wide
+  // one can share a pile.
+  .photopile .card.sized .img {
+    aspect-ratio: var(--card-aspect);
+    width: min(100%, calc(var(--pile-h, 100vh) * var(--card-aspect)));
   }
 
   // ── Pile container ───────────────────────────────────────────────────────

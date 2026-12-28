@@ -46,6 +46,7 @@
    *   portalEl?: HTMLElement | null,
    *   embedded?: boolean,
    *   Detail?: import('svelte').Component<any>,
+   *   prepareDetail?: (item: any) => Promise<any>,
    *   onclose?: () => void
    * }}
    */
@@ -60,6 +61,9 @@
     // Opens a tapped tile into this component instead of zooming the wall to
     // it. It gets the tile's item as `item`.
     Detail = undefined,
+    // Optional work to finish before a detail opens (its result is passed to
+    // it as `prepared`).
+    prepareDetail = undefined,
     onclose,
   } = $props();
 
@@ -162,6 +166,19 @@
 
   /** Index of the tile currently in focus, or -1 while browsing the wall. */
   let zoomedIndex = $state(-1);
+
+  /** Whether the press that began a click landed on the detail's backdrop. */
+  let detailDownOnBackdrop = false;
+
+  /**
+   * Where the zoomed tile's image sits in the overlay, in px, when its detail
+   * opens. The detail is laid over that exact box so the hand-over is seamless.
+   * @type {{ x: number, y: number, w: number, h: number } | null}
+   */
+  let detailBox = $state(null);
+
+  /** What `prepareDetail` returned for the open detail. */
+  let detailPrepared = $state(undefined);
 
   /** Index of the tile open in `Detail`, or -1. */
   let detailIndex = $state(-1);
@@ -584,7 +601,8 @@
     // around a zoomed card never reach its pointer handlers.
     /** @param {MouseEvent} e */
     function onOverlayClick(e) {
-      if (zoomedIndex < 0 || !stageEl) return;
+      // Taps and swipes inside an open detail belong to it.
+      if (zoomedIndex < 0 || detailIndex >= 0 || !stageEl) return;
       const target = /** @type {HTMLElement} */ (e.target);
       if (stageEl.contains(target) || target.closest('button, a')) return;
       closeZoom();
@@ -1074,7 +1092,7 @@
       onComplete: () => {
         setInverseScale(S);
         // The wall has finished flying in: now the detail takes over.
-        if (Detail && zoomedIndex === idx) detailIndex = idx;
+        if (Detail) openDetailWhenSettled(idx);
       },
     });
   }
@@ -1120,6 +1138,56 @@
     });
   }
 
+  /**
+   * Open the detail over a zoomed tile once the tile has stopped moving. The
+   * frame and caption band are still easing when the zoom itself ends, so the
+   * image's box is measured frame by frame until it holds still; the detail
+   * is then laid over that exact box.
+   * @param {number} idx
+   */
+  function openDetailWhenSettled(idx) {
+    const t0 = performance.now();
+    const item = tiles[idx].item;
+    const prepared = prepareDetail
+      ? Promise.race([
+          prepareDetail(item),
+          new Promise((resolve) => setTimeout(resolve, 1500)),
+        ])
+      : Promise.resolve(undefined);
+
+    /** @type {{ x: number, y: number, w: number, h: number } | null} */
+    let last = null;
+    let still = 0;
+    const tick = async () => {
+      if (zoomedIndex !== idx || !stageEl) return;
+      const img = stageEl.querySelector(
+        `.tile[data-index="${idx}"] .tile-inner img`
+      );
+      if (!img) return;
+      const r = img.getBoundingClientRect();
+      const b = box();
+      const cur = { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
+      const same =
+        last &&
+        Math.abs(cur.x - last.x) < 0.5 &&
+        Math.abs(cur.y - last.y) < 0.5 &&
+        Math.abs(cur.w - last.w) < 0.5 &&
+        Math.abs(cur.h - last.h) < 0.5;
+      still = same ? still + 1 : 0;
+      last = cur;
+      if (still >= 4 || performance.now() - t0 > 2000) {
+        const data = await prepared;
+        if (zoomedIndex !== idx) return;
+        detailPrepared = data;
+        detailBox = cur;
+        detailIndex = idx;
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   // Back out of a detail: the wall flies out the way it flew in.
   function closeDetail() {
     detailIndex = -1;
@@ -1145,8 +1213,10 @@
   function handleKeydown(e) {
     if (detailIndex >= 0) {
       if (e.key === 'Escape') closeDetail();
-      else if (e.key === 'ArrowLeft') stepDetail(-1);
-      else if (e.key === 'ArrowRight') stepDetail(1);
+      // Arrows pressed inside the detail (a pile's own swipe keys) are its
+      // own; only the bare wall steps between items.
+      else if (e.target === overlayEl && e.key === 'ArrowLeft') stepDetail(-1);
+      else if (e.target === overlayEl && e.key === 'ArrowRight') stepDetail(1);
       return;
     }
 
@@ -1274,7 +1344,7 @@
       </button>
     {/if}
 
-    <div class="stage" bind:this={stageEl} class:is-zoomed={zoomedIndex >= 0}>
+    <div class="stage" bind:this={stageEl} class:is-zoomed={zoomedIndex >= 0} class:has-detail={!!Detail}>
       <div
         class="masonry-inner"
         style={wallStyle(cols, metrics.frameW, metrics.gap)}
@@ -1283,6 +1353,7 @@
           <div
             class="tile"
             class:is-focused={zoomedIndex === i}
+            class:detail-open={detailIndex === i}
             style={t.style}
             data-index={i}
           >
@@ -1339,7 +1410,7 @@
       </div>
     </div>
   </div>
-  {#if Detail && detailIndex >= 0}
+  {#if Detail && detailIndex >= 0 && detailBox}
     {@const open = tiles[detailIndex].item}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div
@@ -1347,11 +1418,23 @@
       role="dialog"
       aria-modal="true"
       aria-label={open.title}
-      onclick={closeDetail}
+      onpointerdown={(e) => (detailDownOnBackdrop = e.target === e.currentTarget)}
+      onclick={(e) => {
+        // A swipe that ends on the backdrop is not a tap on it.
+        if (detailDownOnBackdrop && e.target === e.currentTarget) closeDetail();
+      }}
     >
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-      <div class="detail-panel" onclick={(e) => e.stopPropagation()}>
-        <Detail item={open} />
+      <div
+        class="detail-panel"
+        style="left: {detailBox.x}px; top: {detailBox.y}px; width: {detailBox.w}px; --pile-h: {detailBox.h}px;"
+        onclick={(e) => e.stopPropagation()}
+      >
+        <Detail
+          item={open}
+          aspect={detailBox.w / detailBox.h}
+          prepared={detailPrepared}
+        />
         <div class="detail-caption">
           <span class="tile-title">{open.title}</span>
           {#if tagsFor(open).length}
@@ -1393,22 +1476,24 @@
     position: absolute;
     inset: 0;
     z-index: 30;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-m);
+  }
 
-    // The wall stays faintly visible behind, as it does around a focused tile.
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-color: var(--white-soft);
-      opacity: 0.92;
-      z-index: -1;
-    }
+  // The pile stands in for the tile it grew out of, so that tile steps aside
+  // and the washed-out wall behind is just its neighbours.
+  // It goes a beat after the pile is in place, and comes back at once on
+  // close, so the hand-over never shows a gap.
+  .stage .tile.detail-open .tile-inner {
+    opacity: 0;
+    transition: opacity 0s linear 0.15s;
+  }
 
-    animation: detail-in 0.3s ease both;
+  .stage.has-detail .tile.is-focused:not(.detail-open) .tile-inner {
+    transition:
+      --band var(--unfold),
+      background-color var(--unfold),
+      box-shadow 0.2s,
+      opacity 0s,
+      filter 0.5s ease;
   }
 
   @keyframes detail-in {
@@ -1418,12 +1503,15 @@
   }
 
   .detail-panel {
-    width: min(100%, var(--md));
-    max-height: 100%;
+    position: absolute;
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
     font-size: var(--font-size--1);
+
+    :global(.photopile) {
+      margin-block-end: 0;
+    }
   }
 
   .detail-caption {
