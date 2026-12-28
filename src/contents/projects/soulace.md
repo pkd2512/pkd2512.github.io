@@ -13,6 +13,7 @@ categories:
 image: soulace.webp
 type: project
 date: '2017-11-13'
+modified: '2026-10-12'
 published: true
 
 links: 
@@ -207,7 +208,7 @@ So how did people manage death before all these?
 
 Generally, it worked on the basis of information that was passed on through families or friends. And even today, it works that way for people who have lived at the same place for the most part of their lifetime. But as families get nuclear and spread across for education and jobs, access to such means of information diminishes.
 
-The current death-care companies are mostly service providers of some form — cremation, burial, repatriation and so on and they operate locally. Even though one can find them on the internet, actually availing their services is still daunting because the different service providers need to be understood and dealt with separately. Also, with the increasing population, the demand for the services has also increased. Availing them requires aquiring the right information and taking the right actions — something that can be eased with the use of technology today, without increasing the cognitive load on the person.
+The current death-care companies are mostly service providers of some form — cremation, burial, repatriation and so on and they operate locally. Even though one can find them on the internet, actually availing their services is still daunting because the different service providers need to be understood and dealt with separately. Also, with the increasing population, the demand for the services has also increased. Availing them requires acquiring the right information and taking the right actions — something that can be eased with the use of technology today, without increasing the cognitive load on the person.
 
 Also, these service providers do not deal with how the person handles official work like insurances and banking, nor do they have proper information systems in place.
 
@@ -233,7 +234,7 @@ Also, these service providers do not deal with how the person handles official w
     ![Icon of a coffin](/media/projects/soulace/prob2.webp)
 
     <figcaption>
-    Booking crematoriums, and graves can be a daunting task and may not be easily available for immediate requirements.
+    Booking crematoriums and graves can be a daunting task and may not be easily available for immediate requirements.
     </figcaption>
 
     </figure>
@@ -243,17 +244,17 @@ Also, these service providers do not deal with how the person handles official w
     ![Icon of a hanging portrait with a garland](/media/projects/soulace/prob3.webp)
 
     <figcaption>
-    Funeral rites vary with religion and region, and encompasses various ceremonies that require accessing a range of added services like getting priests, materials, halls, etc.
+    Funeral rites vary with religion and region, and encompass various ceremonies that require accessing a range of added services like getting priests, materials, halls, etc.
     </figcaption>
 
     </figure>
 
     <figure>
 
-    ![Icon of a legal certificate witha gavel and badge](/media/projects/soulace/prob4.webp)
+    ![Icon of a legal certificate with a gavel and badge](/media/projects/soulace/prob4.webp)
 
     <figcaption>
-    Post death, handling office related work for financial and legal matters become a heavy task due to lack of proper feedback from the system, delays and related paperwork and footwork.
+    Post death, handling office related work for financial and legal matters becomes a heavy task due to lack of proper feedback from the system, delays and related paperwork and footwork.
     </figcaption>
 
     </figure>
@@ -439,11 +440,11 @@ Given the vast scope of the service, I identified key requirements for the servi
 
 <div class="col-span-full sol-img">
 
-![A holistic service that Ian guide a person through all associated activities, without increasing cognitive load. The service should take all stakeholders into account that may be involved in the user journey.](/media/projects/soulace/sol1.webp)
+![A holistic service that can guide a person through all associated activities, without increasing cognitive load. The service should take all stakeholders into account that may be involved in the user journey.](/media/projects/soulace/sol1.webp)
 
-![A service that provides information + assístance with minimal user involvement. The service should be assistive-agentive in nature.](/media/projects/soulace/sol2.webp)
+![A service that provides information + assistance with minimal user involvement. The service should be assistive-agentive in nature.](/media/projects/soulace/sol2.webp)
 
-![A one-stop solution for death care service. The service should be easily accessible and should provide all feasible features that a one may need.](/media/projects/soulace/sol3.webp)
+![A one-stop solution for death care service. The service should be easily accessible and should provide all feasible features that one may need.](/media/projects/soulace/sol3.webp)
 
 </div>
 
@@ -453,7 +454,7 @@ The user will use the interface to fulfil the requirements. The AI agents will s
 
 I focussed on designing the user-interface that will be used by the bereaved as a part of the death-care solution.
 
-  <OverflowImage breakpoint=480 maxWidth='180%' shadow="{false}" url='media/projects/soulace/model.webp' alt="parts of the service bluprint" caption="Block diagram of operation of the death-care service, showing the stakeholders and service touchpoints." />
+  <OverflowImage breakpoint=480 maxWidth='180%' shadow="{false}" url='media/projects/soulace/model.webp' alt="parts of the service blueprint" caption="Block diagram of operation of the death-care service, showing the stakeholders and service touchpoints." />
 
 </div>
 
@@ -475,7 +476,7 @@ It was time that I gave a name to this service and delved a bit into graphic des
 
 The next task was choosing a colour palette. Even though, black and red are usually associated with danger and death, such bold colours would alarm and distress the bereaved. I wanted to use hues that could create a sense of consolation and emotional strength in the difficult times and complement the mourning. I chose flowers used in funerals for colour reference as they are a visual expression of love, sympathy, and respect, as well as a means of lending support and sharing the burden of grief.
 
-The lily is the flower most commonly associated with funeral services as they symbolize the innocence that has been restored to the soul of the departed. The marigold is a commonly used flower in Hindu funerals. It is also known as _flor de muerto_ (flower of death) and is used extensively in Mexico during the _El Día de los Muertos_, a festival to remember and honour the departed.
+The lily is the flower most commonly associated with funeral services as it symbolizes the innocence that has been restored to the soul of the departed. The marigold is a commonly used flower in Hindu funerals. It is also known as _flor de muerto_ (flower of death) and is used extensively in Mexico during the _El Día de los Muertos_, a festival to remember and honour the departed.
 
   <OverflowImage breakpoint=480 maxWidth='100%' shadow="{false}" url='media/projects/soulace/flower.webp' alt="Image of lily and marigold." caption="A purple Lily (left) and Marigold (right). Purple is associated with spirituality and mourning."/>
 
@@ -568,7 +569,7 @@ So, why a Progressive Web App (PWA) for soulace?
 
 - Unlike other apps, the requirement of soulace will probably be a few times during one's lifetime. When it happens, it is best to not make the user go through the hassle of searching, downloading and installing the app before the services can be availed.
 
-- PWAs can be used for both web use as well as mobile use, thus removing the need for creating and maintaining multiple website and apps.
+- PWAs can be used for both web use as well as mobile use, thus removing the need for creating and maintaining multiple websites and apps.
 
 - PWAs can access native mobile features including GPS, push notifications and camera. On a mobile device, it provides an experience similar to a native app (can be 'installed', added to Home-screen and used in full-screen mode without a browser shell).
 
@@ -576,7 +577,7 @@ So, why a Progressive Web App (PWA) for soulace?
 
 - PWAs by nature are very fast thanks to caching information in the browser and app. It performs well even with poor internet connection. Even if a user has no internet connection, the PWA can still send background updates and push notifications to the user.
 
-One of the preliminary ideas was to have a voice-UI that assists the user. However, given the emotional condition of the user, is was not prudent to expect them to talk to a device or learn how to use the app. What was required was an interface that would give the user the perception of control and support, while handling the assistive tasks in the background.
+One of the preliminary ideas was to have a voice-UI that assists the user. However, given the emotional condition of the user, it was not prudent to expect them to talk to a device or learn how to use the app. What was required was an interface that would give the user the perception of control and support, while handling the assistive tasks in the background.
 
 </div>
 </Container>
@@ -641,7 +642,7 @@ I created the design in Adobe XD using a standard 12-column responsive grid. It 
 
 <div class="dek col-span-md-7">
 
-Madhavi Choudhary is a 32-year old housewife who lives in Pune with her husband Prafulla and Pramit, their 13-year-old son. The family originally hails from Kolkata but shifted to Pune, a couple of months back, when Prafulla had got a promotion at Infosys, where he worked as a Software-engineer.
+Madhavi Choudhary is a 32-year-old housewife who lives in Pune with her husband Prafulla and Pramit, their 13-year-old son. The family originally hails from Kolkata but shifted to Pune, a couple of months back, when Prafulla had got a promotion at Infosys, where he worked as a software engineer.
 
 </div>
 

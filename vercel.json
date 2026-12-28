@@ -1,6 +1,15 @@
 {
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'" }
+      ]
+    },
+    {
       "source": "/_app/immutable/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
@@ -22,6 +31,8 @@
     }
   ],
   "redirects": [
+    { "source": "/colophone", "destination": "/colophon/", "permanent": true },
+    { "source": "/colophone/", "destination": "/colophon/", "permanent": true },
     { "source": "/blog", "destination": "https://medium.com/diarium-da-pacific", "permanent": false },
     { "source": "/print-maps", "destination": "/print-maps/", "permanent": true },
     { "source": "/palampur-studies", "destination": "/palampur-studies/", "permanent": true },
@@ -37,6 +48,7 @@
     { "source": "/palampur-studies/(.*)", "destination": "https://palampur-studies.vercel.app/$1" },
     { "source": "/delhi-winter-pollution-gpdoc/(.*)", "destination": "https://delhi-winter-pollution-gpdoc.vercel.app/$1" },
     { "source": "/animamathica/(.*)", "destination": "https://anima-mathica.vercel.app/$1" },
-    { "source": "/(.*)", "destination": "https://pkd2512.github.io/$1" }
+    { "source": "/(print-maps|visdown-template|global-climate-dataviz|nas-dataviz|race-to-the-south-pole-dataviz|yochap\\.com|dfrost2017|Channapatna-photostory|onion|motor-zundung|codeschool-webdev|BhramOne|36daysoftype2018|A-week-of-Type|BitCoin-Bonanza)", "destination": "https://pkd2512.github.io/$1" },
+    { "source": "/(print-maps|visdown-template|global-climate-dataviz|nas-dataviz|race-to-the-south-pole-dataviz|yochap\\.com|dfrost2017|Channapatna-photostory|onion|motor-zundung|codeschool-webdev|BhramOne|36daysoftype2018|A-week-of-Type|BitCoin-Bonanza)/(.*)", "destination": "https://pkd2512.github.io/$1/$2" }
   ]
 }

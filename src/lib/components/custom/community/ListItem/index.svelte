@@ -9,6 +9,9 @@
 
   let { item, upcoming = false, link = true } = $props();
 
+  // The link is only an icon, so it needs a name of its own.
+  let linkLabel = $derived(`Open link: ${item.place.trim()}`);
+
   // Upcoming talks get the day too. Parsed as local time so the day can't slip
   // back by one in timezones behind UTC.
   const formatDate = (date) => {
@@ -25,7 +28,10 @@
       >{@html marked.parse(item.place)}
       {#if upcoming}<span class="badge">Upcoming</span>{/if}
       {#if link && (item.archive_url || item.url)}
-        <NavLink target="" url={item.archive_url || item.url}
+        <NavLink
+          target=""
+          aria-label={linkLabel}
+          url={item.archive_url || item.url}
           ><Icon
             width="22"
             height="22"

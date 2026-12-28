@@ -8,11 +8,12 @@ keywords: Data Journalist, Graphics Journalist, Reuters Graphics Journalist, Dat
 image: delhi-winter-pollution.webp
 type: project
 date: '2018-10-16'
+modified: '2026-10-11'
 published: true
 
 categories:
   - Reuters
-  - Data Visuallisation
+  - Data Visualisation
   - Infographics
 
 
@@ -37,7 +38,7 @@ awards:
     url: https://web.archive.org/web/20260401011825/https://snd.org/best-of-digital-bronze-medal-winners/#:~:text=Reuters%3A%20India%20pollution%20Line%20of%20Coverage
     label: 🥉Bronze—Explainer Infographics, 2018
 
-  - type: Kalinga Forein Correspondents' Club
+  - type: Kalinga Foreign Correspondents' Club
     logo: awards/fcc.webp
     url: https://web.archive.org/web/20260615222916/https://www.newindianexpress.com/india/2019/Aug/28/reuters-bbc-journalists-win-big-at-kalinga-fcc-awards-for-excellence-in-journalism-2025710.html
     label: 🏆Digital Journalist of the Year, 2019
@@ -147,7 +148,7 @@ Delhi’s deteriorating air quality in the cold season was not a new phenomenon 
 </div>
 <div class="dek col-span-md-7">
 
-We were familiar with the most common causes that the increased air pollution were attributed to -- crop stubble burning in the neighbouring states and burning of firecrackers during the festival of Diwali. After a brief reading on how to best quantify air quality, we sourced some data for particulate pollutants in the city and plotted along with the stubble burning data.
+We were familiar with the most common causes that the increased air pollution was attributed to -- crop stubble burning in the neighbouring states and burning of firecrackers during the festival of Diwali. After a brief reading on how to best quantify air quality, we sourced some data for particulate pollutants in the city and plotted it along with the stubble burning data.
 
 </div>
 </Container>
@@ -198,7 +199,7 @@ Using monthly data of Aerosol Optical Thickness and Visible Infrared Imaging Rad
 
 <div class="col-span-full">
 
-![A panel of three maps showing the haze and dots of fires in orange over the norther part of India for March, October and November 2017.](/media/projects/delhi-winter-pollution/map-1.webp)
+![A panel of three maps showing the haze and dots of fires in orange over the northern part of India for March, October and November 2017.](/media/projects/delhi-winter-pollution/map-1.webp)
 
 </div>
 
@@ -219,7 +220,7 @@ Using monthly data of Aerosol Optical Thickness and Visible Infrared Imaging Rad
 ![A satellite image showing Punjab, Haryana and Delhi covered by a white smoky haze. Red dots are overlaid on it to show location of stubble burning fires detected by satellite.](/media/projects/delhi-winter-pollution/map-3.webp)
 
   <figcaption>
-  In order to further establish the presence of multitude of fires in the Punjab region in the month of October as seen from VIIRS fire data, I analysed satellite images from NASA Worldview for traces of smoke and fumes that correspond to fire the spots detected.
+  In order to further establish the presence of a multitude of fires in the Punjab region in the month of October as seen from VIIRS fire data, I analysed satellite images from NASA Worldview for traces of smoke and fumes that correspond to the fire spots detected.
   </figcaption>
 
 </figure>
@@ -237,11 +238,11 @@ Using monthly data of Aerosol Optical Thickness and Visible Infrared Imaging Rad
 
 At this point in the project, the attempt was to take a look at the PM2.5 levels across various regions of the city of Delhi, because the pollution levels are not uniform across the city and can vary with the time of the day as well.
 
-Using PM2.5 concentrations data at Continuous Air Quality Monitoring Stations (CAAQM) in Delhi from Central Pollution Control Board, I wanted to look at how the air quality varies geographically within the city and is affected by factors like wind, temperature, stubble burning and Diwali celebrations.
+Using PM2.5 concentration data at Continuous Air Quality Monitoring Stations (CAAQM) in Delhi from the Central Pollution Control Board, I wanted to look at how the air quality varies geographically within the city and is affected by factors like wind, temperature, stubble burning and Diwali celebrations.
 
   <figure>
 
-![A heatmap of square cells ranging from light to dark blues show air quality in different regions of Delhi from 5-9 November, 2018 .](/media/projects/delhi-winter-pollution/heatmap-1.webp)
+![A heatmap of square cells ranging from light to dark blues shows air quality in different regions of Delhi from 5-9 November, 2018.](/media/projects/delhi-winter-pollution/heatmap-1.webp)
 
   <figcaption>
   Certain patterns emerge from the PM2.5 data for the Diwali period in 2018 — poor air on Nov. 5 due to stubble burning fires, followed by relatively clean air the next day and extremely high levels of PM2.5 on Diwali night, which breaks the sensors at most stations.
@@ -321,7 +322,7 @@ The high-resolution images may take a while to load upon zoom, depending upon yo
 <Container width="fluid">
 
 <div class='embed-responsive'>
-  <iframe class="embed-responsive-item" src="https://delhi-winter-pollution-gpdoc.vercel.app" frameborder="0" scrolling="yes" height="100%" width="100%"allowfullscreen=""></iframe>
+  <iframe title="Delhi winter pollution interactive story" class="embed-responsive-item" src="https://delhi-winter-pollution-gpdoc.vercel.app" frameborder="0" scrolling="yes" height="100%" width="100%"allowfullscreen=""></iframe>
 </div>
 
 </Container>

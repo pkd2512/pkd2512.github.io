@@ -1,6 +1,7 @@
 <script>
   import Icon from '@iconify/svelte';
   import media from '$utils/media';
+  import awardSize from '$utils/awardSize';
 
   /**
    * @type {{ type: string; logo?: string; url?: string; label?: string; link?: boolean; inverted?: boolean; size?: string; }}
@@ -35,7 +36,12 @@
   />
 
   {#if logo}
-    <img class="logo" src={media('/media/' + logo)} alt={type} />
+    <img
+      class="logo"
+      src={media('/media/' + logo)}
+      alt={type}
+      {...awardSize(logo)}
+    />
   {/if}
 
   <Icon

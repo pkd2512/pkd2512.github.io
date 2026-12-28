@@ -1,5 +1,5 @@
 ---
-title: Visualising the spread of a hypothetical pandemic | Prasanta Kumar Dutta
+title: Visualising a future pandemic | Prasanta Kumar Dutta
 
 description: Visualising a simulated contagion spill from the Amazon rainforest that could lead to the next pandemic.
 
@@ -8,11 +8,12 @@ keywords: Globe visualisation, Simulation, Pandemic visualisation, Data Journali
 image: bats-pandemic.webp
 type: project
 date: '2023-05-16'
+modified: '2026-10-12'
 published: true
 
 categories:
   - Reuters
-  - Data Visuallisation
+  - Data Visualisation
   - Infographics
 
 
@@ -160,9 +161,9 @@ I split the seedings into source and destination datasets and ran them through t
 <Container grid style="margin-block-start:var(--space-xl)">
 <div class="col-start-md-6 col-span-md-7">
 
-Now that I had an overview of the data, I wanted to delve into the numbers for insights into the dynamics of the hypothetical spread. I loaded it up in an <LinkButton label='Observable Notebook'  url='https://observablehq.com/' /> —my tool of choice for data analysis beyond Microsoft Excel. I can use javascript array functions or d3-array methods to quickly transform and understand the data and then visualise insights using the Plot library.
+Now that I had an overview of the data, I wanted to delve into the numbers for insights into the dynamics of the hypothetical spread. I loaded it up in an <LinkButton label='Observable Notebook'  url='https://observablehq.com/' /> —my tool of choice for data analysis beyond Microsoft Excel. I can use JavaScript array functions or d3-array methods to quickly transform and understand the data and then visualise insights using the Plot library.
 
-The result, shown below, was a connected dot plot that served as a timeline for the spread. Each dot represents a city, and is coloured by country. The y-axis is the time scale—the number of days since the original outbreak. (Note that the lower values on the y-axis are early days, so the only dots are in grey, the colour of Brazil.) The x-axis is the number ID assigned to the cities for easy mapping of source and targets.
+The result, shown below, was a connected dot plot that served as a timeline for the spread. Each dot represents a city, and is coloured by country. The y-axis is the time scale—the number of days since the original outbreak. (Note that the lower values on the y-axis are early days, so the only dots are in grey, the colour of Brazil.) The x-axis is the number ID assigned to the cities for easy mapping of sources and targets.
 
 </div>
 </Container>
@@ -233,14 +234,14 @@ The primary aspect of the data was how the virus spreads over time and space. By
 </div>
 <div class="dek col-span-md-7">
 
-I looked at visualisations from Gleamviz and other sources for inspiration around epidemic visualisation. I found many geo-visualisations or network diagrams that show viral propagation.
+I looked at visualisations from GleamViz and other sources for inspiration around epidemic visualisation. I found many geo-visualisations or network diagrams that show viral propagation.
 
 </div>
 </Container>
 
 <Container width="lg">
 
-<OverflowImage breakpoint=480 maxWidth='150%' shadow="{false}" url='media/projects/bats-pandemic/fig_8.webp' alt="Collage of epidemic visualisations from Gleamviz and other sources, showing maps and network diagrams of viral spread." caption="Epidemic visualisation inspiration." />
+<OverflowImage breakpoint=480 maxWidth='150%' shadow="{false}" url='media/projects/bats-pandemic/fig_8.webp' alt="Collage of epidemic visualisations from GleamViz and other sources, showing maps and network diagrams of viral spread." caption="Epidemic visualisation inspiration." />
 
 </Container>
 

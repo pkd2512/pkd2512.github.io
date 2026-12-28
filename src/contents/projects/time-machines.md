@@ -13,6 +13,7 @@ categories:
 image: time-machines.webp
 type: project
 date: '2017-02-25'
+modified: '2026-10-27'
 published: true
 
 links:
@@ -478,9 +479,9 @@ Different methods were used by other people for the final camera setup. One of t
 </div>
 <div class="dek col-span-md-7">
 
-We spent the day taking photographs of people, places and things in the campus. We tried to stick around the building so that we weren’t too far from the darkroom.
+We spent the day taking photographs of people, places and things on the campus. We tried to stick around the building so that we weren’t too far from the darkroom.
 
-It took a number of trial and error before I got decent photographs. The exposure time is critical and had to be adjusted accordingly as the camera had a fixed aperture, irrespective of lighting conditions.
+It took a lot of trial and error before I got decent photographs. The exposure time is critical and had to be adjusted accordingly as the camera had a fixed aperture, irrespective of lighting conditions.
 
 </div>
 </Container>
@@ -533,7 +534,7 @@ It took a number of trial and error before I got decent photographs. The exposur
 </div>
 <div class="dek col-span-md-7">
 
-It was the day for final exhibition. We had assembled our cameras and photographs for display in the auditorium. It was a great experience seeing our work finally take great shape.
+It was the day for the final exhibition. We had assembled our cameras and photographs for display in the auditorium. It was a great experience seeing our work finally take great shape.
 
 </div>
 </Container>

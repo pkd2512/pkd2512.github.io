@@ -61,7 +61,7 @@
             <NavLink
               style="color: var(--white);"
               target={resolveLinkTarget(link.url, page.url.hostname)}
-              url={link.url}
+              url={link.href}
               active={pageId?.includes(link.url) ||
                 pageHash?.includes(link.name.toLowerCase())}
             >

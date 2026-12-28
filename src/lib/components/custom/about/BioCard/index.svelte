@@ -49,9 +49,15 @@
         <div class="body">
           <h1>{hed}</h1>
           <p>{@html dek}</p>
-          <span class="icon" role="button" onclick={copyClick} use:copy={dek}>
+          <button
+            type="button"
+            class="icon"
+            aria-label="Copy bio"
+            onclick={copyClick}
+            use:copy={dek}
+          >
             <Icon width="22" height="22" {icon} color="var(--purple-soft)" />
-          </span>
+          </button>
         </div>
       </div>
     </Container>
@@ -75,11 +81,16 @@
   }
 
   .icon {
+    all: unset;
     cursor: copy;
     position: absolute;
     bottom: var(--space-2xs);
     right: calc(1 * var(--space-2xs));
     transition: all 0.35s ease;
+
+    &:focus-visible {
+      outline: revert;
+    }
   }
 
   .img {

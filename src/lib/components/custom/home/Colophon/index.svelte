@@ -9,13 +9,13 @@
       The site is built from the ground up using
       <LinkButton
         target="_blank"
-        label="Sveltekit"
+        label="SvelteKit"
         url="https://kit.svelte.dev/"
       />
       and styled using a custom build of
       <LinkButton
         target="_blank"
-        label="OpenProps"
+        label="Open Props"
         url="https://open-props.style/"
       />. The content is served via markdown files parsed through
       <LinkButton
@@ -25,8 +25,8 @@
       />. It is hosted via
       <LinkButton
         target="_blank"
-        label="GitHub Pages"
-        url="https://pages.github.com/"
+        label="Vercel"
+        url="https://vercel.com/"
       />.
     </p>
 
@@ -78,7 +78,7 @@
         target="_blank"
         label="AiDraw"
         url="https://ai-draw.tokyo/en/"
-      />. The icons are a courtesy of the
+      />. The icons are courtesy of the
       <LinkButton
         target="_blank"
         label="Iconify project"

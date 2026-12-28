@@ -47,9 +47,9 @@
           Get in touch to know more about my work, 1:1 mentorship, dataviz
           design workshops or invite me to speak at your&nbsp;event!
         </span>
-        <div
+        <button
+          type="button"
           class="email"
-          role="button"
           onclick={copyEmailClick}
           use:copy={email.url}
         >
@@ -58,7 +58,7 @@
             <Icon {icon} />
             <span>{copymessage}</span>
           </span>
-        </div>
+        </button>
       </div>
 
       <div class="logo">
@@ -134,10 +134,17 @@
   }
 
   .email {
+    all: unset;
+    display: block;
     width: 100%;
     cursor: copy;
     position: relative;
     margin-bottom: var(--space-xs);
+
+    &:focus-visible {
+      outline: revert;
+    }
+
     .id {
       text-transform: none;
       text-decoration: none;

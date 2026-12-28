@@ -2,7 +2,7 @@
 # Metadata
 title: About | Prasanta Kumar Dutta
 
-description: Award-winning Information Experience Designer, crafting visual stories with data and solving problems in an aesthetically pleasing way.
+description: Meet Prasanta Kumar Dutta, an engineer turned information designer from India, working where design, code and journalism meet at Reuters.
 
 keywords: Data Journalist, Graphics Journalist, Reuters Graphics Journalist, Data Visualisation Developer, Data Visualization Developer, Narrative Cartographer, User Interface Designer, User Experience Designer, Communication Designer, Data Storyteller, Information Designer, Graphic Designer, Art Director, User-centered design, UX, UI, Data Artist, Web Designer, Web Developer, Front-end Web Developer, Photographer, Traveller, Creative writer, Electronics and Communication Engineer, National Institute of Design, National Institute of Technology Durgapur, Prasanta, PrasantaKrDutta, Prasanta Kumar Dutta, Prasanta KrDutta, pkddapacific, pkd.dapacific, pkd_da_pacific, daPacific.
 
@@ -65,7 +65,7 @@ My work has been recognised with <LinkButton  label='numerous awards' url='https
 </div>
 <div class="dek col-span-md-7">
 
-I began my journey as most Indians do -- by pursuing an undergrad in engineering. I graduated from <LinkButton  label='National Institute of Technology Durgapur, India' url='https://nitdgp.ac.in/' /> with a Bachelor of Technology in Electronics & Communication Engineering in 2015. During that time, I developed an interest in <LinkButton  label='robotics' url='https://www.slideshare.net/secret/FYLgD09ElKVZ7F' />, <LinkButton  label='movie-making' url='https://www.youtube.com/watch?v=KEBk9fZOdEY' /> and of course <LinkButton  label='graphic design' url='https://www.behance.net/gallery/22482999/MOTOR-Zundung-5' />. A year later, I decided to seek a formal education in design which led me to pursue a Masters in Information Design from <LinkButton  label='National Institute of Design Bangalore, India' url='https://www.nid.edu/academics/programmes/master-of-design-mdes/information-design-mdes' />.
+I began my journey as most Indians do -- by pursuing an undergrad in engineering. I graduated from <LinkButton  label='National Institute of Technology Durgapur, India' url='https://nitdgp.ac.in/' /> with a Bachelor of Technology in Electronics & Communication Engineering in 2015. During that time, I developed an interest in <LinkButton  label='robotics' url='https://www.slideshare.net/secret/FYLgD09ElKVZ7F' />, <LinkButton  label='movie-making' url='https://www.youtube.com/watch?v=KEBk9fZOdEY' /> and of course <LinkButton  label='graphic design' url='https://www.behance.net/gallery/22482999/MOTOR-Zundung-5' />. A year later, I decided to seek a formal education in design which led me to pursue a Master's in Information Design from <LinkButton  label='National Institute of Design Bangalore, India' url='https://www.nid.edu/academics/programmes/master-of-design-mdes/information-design-mdes' />.
 
 In the meanwhile, I briefly worked as --
 

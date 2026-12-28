@@ -2,7 +2,7 @@
 # Metadata
 title: Prasanta Kumar Dutta | Information Experience Designer
 
-description: Award-winning Information Experience Designer, crafting visual stories with data and solving problems in an aesthetically pleasing way.
+description: Prasanta Kumar Dutta is an award-winning Information Experience Designer at Reuters, telling visual stories with data, maps and interactive graphics.
 
 keywords: Data Journalist, Graphics Journalist, Reuters Graphics Journalist, Data Visualisation Developer, Data Visualization Developer, Narrative Cartographer, User Interface Designer, User Experience Designer, Communication Designer, Data Storyteller, Information Designer, Graphic Designer, Art Director, User centered design, UX, UI, Data Artist, Web Designer, Web Developer, Front-end Web Developer, Photographer, Traveller, Creative writer, Electronics and Communication Engineer, National Institute of Design, National Institute of Technology Durgapur, Prasanta, PrasantaKrDutta, Prasanta Kumar Dutta, Prasanta KrDutta, pkddapacific, pkd.dapacific, pkd_da_pacific, daPacific.
 
@@ -45,13 +45,13 @@ published: true
 
 ## Information design, web development and data journalism
 
-<LinkButton label='More about my work' url='about/#a-storyteller-passionate-about-data-visualisation' />
+<LinkButton label='More about my work' url='/about/#a-storyteller-passionate-about-data-visualisation' />
 </div>
 <div class="dek col-span-md-7">
 
 I design data-driven visual narratives, dashboards and web applications that help transform information to knowledge using charts, maps and interactive visualisations.
 
-Several of my work over the years have been recognised with various awards including the Society for News Design and the Webby awards.
+Several of my works over the years have been recognised with various awards including the Society for News Design and the Webby awards.
 
 </div>
 </Container>
@@ -62,7 +62,7 @@ Several of my work over the years have been recognised with various awards inclu
 
 ## Towards data and infographic literacy
 
-<LinkButton label='See all talks and workshops' url='community/' />
+<LinkButton label='See all talks and workshops' url='/community/' />
 </div>
 <div class="dek col-span-md-7">
 
@@ -208,7 +208,7 @@ Over the years, I have also created a collection of stock photographs that have 
 ![A close up view of a mask of Goddess Durga being hand-painted](https://images.pexels.com/photos/190589/pexels-photo-190589.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1)
 
 <figcaption>
-<em>A close up view of a mask of Goddess Durga being hand-painted.</em> This photo, taken in 2016, has been downloaded nearly 20k times and have been featured on <LinkButton label='CNN'  url='https://sponsorcontent.cnn.com/edition/2018/more-to-incredible-india/' /> and <LinkButton label='Times Travel'  url='https://timesofindia.indiatimes.com/travel/destinations/what-makes-bengals-durga-puja-special/photostory/86833303.cms' />.
+<em>A close up view of a mask of Goddess Durga being hand-painted.</em> This photo, taken in 2016, has been downloaded nearly 20k times and has been featured on <LinkButton label='CNN'  url='https://sponsorcontent.cnn.com/edition/2018/more-to-incredible-india/' /> and <LinkButton label='Times Travel'  url='https://timesofindia.indiatimes.com/travel/destinations/what-makes-bengals-durga-puja-special/photostory/86833303.cms' />.
 </figcaption>
 </figure>
 
