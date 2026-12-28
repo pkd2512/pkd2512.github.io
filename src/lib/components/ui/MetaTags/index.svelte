@@ -5,7 +5,10 @@
   /** @param {string} file */
   const shareImage = (file) => {
     const v = mediaVersion('/media/share-images/' + file);
-    return `https://prasantakrdutta.com/media/share-images/${file}` + (v ? `?v=${v}` : '');
+    return (
+      `https://prasantakrdutta.com/media/share-images/${file}` +
+      (v ? `?v=${v}` : '')
+    );
   };
 
   let {
@@ -27,13 +30,22 @@
   let personImageUrl = shareImage('share.webp');
 
   let isProject = $derived(meta?.type === 'project');
-  let isProjectsIndex = $derived(pageUrl.pathname.replace(/\/$/, '') === '/projects');
+  let isProjectsIndex = $derived(
+    pageUrl.pathname.replace(/\/$/, '') === '/projects'
+  );
 
   // Frontmatter dates are hand-written; an unparseable one must not throw.
   const toIso = (d) => {
     const t = new Date(d);
     return isNaN(t.getTime()) ? undefined : t.toISOString();
   };
+
+  // Published projects, newest first, as listed on /projects.
+  let projects = $derived(
+    (page.data.contents ?? [])
+      .filter((d) => d.type === 'project')
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  );
   let isHome = $derived(
     pageUrl.pathname === '/' || pageUrl.pathname === '/index.html'
   );
@@ -98,10 +110,10 @@
       });
     }
 
-    // WebPage or Article schema (every page)
+    // WebPage schema (every page)
     s.push({
       '@context': 'https://schema.org',
-      '@type': isProject ? 'Article' : isProjectsIndex ? 'CollectionPage' : 'WebPage',
+      '@type': isProjectsIndex ? 'CollectionPage' : 'WebPage',
       '@id': canonicalUrl + '#webpage',
       url: canonicalUrl,
       name: title,
@@ -116,18 +128,45 @@
         '@type': 'BreadcrumbList',
         '@id': canonicalUrl + '#breadcrumb',
       },
-      ...(isProject && meta
+      ...(isProject
+        ? { mainEntity: { '@id': canonicalUrl + '#article' } }
+        : {}),
+      ...(isProjectsIndex
         ? {
-            headline: meta.intro?.hed || title,
-            datePublished: toIso(meta.date),
-            dateModified: toIso(meta.date),
-            author: { '@type': 'Person', '@id': baseUrl + '/#person' },
-            publisher: { '@type': 'Person', '@id': baseUrl + '/#person' },
-            articleSection: meta.categories?.join(', ') || undefined,
-            mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+            mainEntity: {
+              '@type': 'ItemList',
+              '@id': canonicalUrl + '#projects',
+              numberOfItems: projects.length,
+              itemListElement: projects.map((project, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: project.intro?.hed || project.title,
+                url: `${baseUrl}/projects/${project.slug}/`,
+              })),
+            },
           }
         : {}),
     });
+
+    // Article schema (project pages)
+    if (isProject) {
+      s.push({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        '@id': canonicalUrl + '#article',
+        url: canonicalUrl,
+        headline: meta.intro?.hed || title,
+        description: description,
+        image: imageUrl,
+        inLanguage: 'en-IN',
+        datePublished: toIso(meta.date),
+        dateModified: toIso(meta.modified || meta.date),
+        author: { '@type': 'Person', '@id': baseUrl + '/#person' },
+        publisher: { '@type': 'Person', '@id': baseUrl + '/#person' },
+        articleSection: meta.categories?.join(', ') || undefined,
+        mainEntityOfPage: { '@id': canonicalUrl + '#webpage' },
+      });
+    }
 
     // BreadcrumbList (every page)
     s.push({

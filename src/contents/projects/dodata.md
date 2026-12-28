@@ -8,6 +8,7 @@ keywords: Data Journalist, Graphics Journalist, Reuters Graphics Journalist, Dat
 image: dodata.webp
 type: project
 date: '2017-04-09'
+modified: '2026-10-12'
 published: true
 
 categories:

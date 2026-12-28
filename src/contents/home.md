@@ -51,7 +51,7 @@ published: true
 
 I design data-driven visual narratives, dashboards and web applications that help transform information to knowledge using charts, maps and interactive visualisations.
 
-Several of my work over the years have been recognised with various awards including the Society for News Design and the Webby awards.
+Several of my works over the years have been recognised with various awards including the Society for News Design and the Webby awards.
 
 </div>
 </Container>
@@ -208,7 +208,7 @@ Over the years, I have also created a collection of stock photographs that have 
 ![A close up view of a mask of Goddess Durga being hand-painted](https://images.pexels.com/photos/190589/pexels-photo-190589.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1)
 
 <figcaption>
-<em>A close up view of a mask of Goddess Durga being hand-painted.</em> This photo, taken in 2016, has been downloaded nearly 20k times and have been featured on <LinkButton label='CNN'  url='https://sponsorcontent.cnn.com/edition/2018/more-to-incredible-india/' /> and <LinkButton label='Times Travel'  url='https://timesofindia.indiatimes.com/travel/destinations/what-makes-bengals-durga-puja-special/photostory/86833303.cms' />.
+<em>A close up view of a mask of Goddess Durga being hand-painted.</em> This photo, taken in 2016, has been downloaded nearly 20k times and has been featured on <LinkButton label='CNN'  url='https://sponsorcontent.cnn.com/edition/2018/more-to-incredible-india/' /> and <LinkButton label='Times Travel'  url='https://timesofindia.indiatimes.com/travel/destinations/what-makes-bengals-durga-puja-special/photostory/86833303.cms' />.
 </figcaption>
 </figure>
 

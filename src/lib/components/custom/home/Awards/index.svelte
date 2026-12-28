@@ -2,6 +2,7 @@
   import Container from '$lib/components/ui/Container/index.svelte';
   import Marquee from 'svelte-fast-marquee';
   import media from '$utils/media';
+  import awardSize from '$utils/awardSize';
   import { visibility } from '$lib/actions/visibility';
   // @ts-ignore
   import awards from '$contents/data/awards.csv';
@@ -24,20 +25,28 @@
       <div class="mobile">
         <Marquee pauseOnHover={true} speed={15} {play}>
           {#each awards.slice(0, slice) as item}
-            <a target="" data-award={item.id} href={item.archive_url || item.url}
+            <a
+              target=""
+              data-award={item.id}
+              href={item.archive_url || item.url}
               ><img
                 src={media('/media/awards/' + item.img)}
                 alt={item.alt}
+                {...awardSize('awards/' + item.img)}
               /></a
             >
           {/each}
         </Marquee>
         <Marquee pauseOnHover={true} speed={15} {play} direction="right">
           {#each awards.slice(slice, slice * 2) as item}
-            <a target="" data-award={item.id} href={item.archive_url || item.url}
+            <a
+              target=""
+              data-award={item.id}
+              href={item.archive_url || item.url}
               ><img
                 src={media('/media/awards/' + item.img)}
                 alt={item.alt}
+                {...awardSize('awards/' + item.img)}
               /></a
             >
           {/each}
@@ -47,7 +56,11 @@
       <Marquee pauseOnHover={true} speed={45} {play}>
         {#each awards as item}
           <a target="" data-award={item.id} href={item.archive_url || item.url}
-            ><img src={media('/media/awards/' + item.img)} alt={item.alt} /></a
+            ><img
+              src={media('/media/awards/' + item.img)}
+              alt={item.alt}
+              {...awardSize('awards/' + item.img)}
+            /></a
           >
         {/each}
       </Marquee>

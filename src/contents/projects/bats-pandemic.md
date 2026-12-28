@@ -8,11 +8,12 @@ keywords: Globe visualisation, Simulation, Pandemic visualisation, Data Journali
 image: bats-pandemic.webp
 type: project
 date: '2023-05-16'
+modified: '2026-10-12'
 published: true
 
 categories:
   - Reuters
-  - Data Visuallisation
+  - Data Visualisation
   - Infographics
 
 

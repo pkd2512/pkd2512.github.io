@@ -22,9 +22,9 @@ published: true
 
 <!-- Components -->
 <script>
-  import Colophone from '$lib/components/custom/home/Colophone/index.svelte';
+  import Colophon from '$lib/components/custom/home/Colophon/index.svelte';
 </script>
 
 <div style="padding-block-start: calc(1.5 * var(--space-3xl));">
-  <Colophone />
+  <Colophon />
 </div>

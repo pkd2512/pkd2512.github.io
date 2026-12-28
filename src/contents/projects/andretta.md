@@ -8,6 +8,7 @@ keywords: Photography, Photojournalism, Palampur, Valley of Gods,Andretta potter
 image: andretta.webp
 type: project
 date: '2017-04-08'
+modified: '2026-10-11'
 published: true
 
 categories:

@@ -25,8 +25,8 @@
       />. It is hosted via
       <LinkButton
         target="_blank"
-        label="GitHub Pages"
-        url="https://pages.github.com/"
+        label="Vercel"
+        url="https://vercel.com/"
       />.
     </p>
 

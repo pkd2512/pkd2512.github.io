@@ -27,7 +27,7 @@
         </div>
 
         <NavLink url="/">Prasanta Kumar Dutta</NavLink> &#8212; All Rights Reserved
-        &middot;&nbsp;<NavLink url="/colophone/#content">Colophone</NavLink>
+        &middot;&nbsp;<NavLink url="/colophon/#content">Colophon</NavLink>
       </div>
     </Container>
   </footer>

@@ -1,10 +1,4 @@
-import {
-  readFileSync,
-  writeFileSync,
-  readdirSync,
-  statSync,
-  existsSync,
-} from 'fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
 import { join, relative } from 'path';
 import { fileURLToPath } from 'url';
 import { SitemapStream, streamToPromise } from 'sitemap';
@@ -70,19 +64,22 @@ function parseFrontmatter(filePath) {
   }
 }
 
+// Last edit of a project page: `modified` in its frontmatter, else `date`. Other
+// pages have no date to go by; a build date would claim an edit on every deploy.
 function getDateFor(urlPath) {
   const slug = urlPath.replace('/projects/', '').replace(/\/$/, '');
   const md = join(CONTENTS, 'projects', slug + '.md');
   if (existsSync(md)) {
     const fm = parseFrontmatter(md);
-    if (fm.date) {
-      const parts = String(fm.date).split(/[-\/]/).map(Number);
+    const date = fm.modified || fm.date;
+    if (date) {
+      const parts = String(date).split(/[-\/]/).map(Number);
       if (parts.length === 3) {
         return `${parts[0]}-${String(parts[1]).padStart(2, '0')}-${String(parts[2]).padStart(2, '0')}`;
       }
     }
   }
-  return null;
+  return undefined;
 }
 
 function priorityFor(url) {
@@ -91,7 +88,7 @@ function priorityFor(url) {
   if (url.startsWith('/projects/')) return 0.8;
   if (url === '/about/') return 0.8;
   if (url === '/community/') return 0.7;
-  if (url === '/colophone/') return 0.5;
+  if (url === '/colophon/') return 0.5;
   return 0.5;
 }
 
@@ -124,12 +121,9 @@ async function main() {
 
     if (EXCLUDE.some((r) => r.test(url))) continue;
 
-    const lastmod =
-      getDateFor(url) || statSync(file).mtime.toISOString().split('T')[0];
-
     stream.write({
       url,
-      lastmod,
+      lastmod: getDateFor(url),
       changefreq: changefreqFor(url),
       priority: priorityFor(url),
     });

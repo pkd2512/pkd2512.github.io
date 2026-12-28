@@ -8,11 +8,12 @@ keywords: Data Journalist, Graphics Journalist, Reuters Graphics Journalist, Dat
 image: delhi-winter-pollution.webp
 type: project
 date: '2018-10-16'
+modified: '2026-10-11'
 published: true
 
 categories:
   - Reuters
-  - Data Visuallisation
+  - Data Visualisation
   - Infographics
 
 

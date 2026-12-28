@@ -70,7 +70,7 @@
 
 <GridOverlay />
 
-{#if pageId && (pageId === '/' || pageId === '/colophone')}
+{#if pageId && (pageId === '/' || pageId === '/colophon')}
   <Intro />
 {/if}
 

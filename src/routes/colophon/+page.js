@@ -6,13 +6,13 @@ import { error } from '@sveltejs/kit';
 export async function load() {
   try {
     // @ts-expect-error - .md imports are resolved by mdsvex at build time
-    const page = await import('../../contents/colophone.md');
+    const page = await import('../../contents/colophon.md');
 
     return {
       content: page.default,
       meta: page.metadata,
     };
   } catch (e) {
-    error(404, 'Could not find colophone.md');
+    error(404, 'Could not find colophon.md');
   }
 }
